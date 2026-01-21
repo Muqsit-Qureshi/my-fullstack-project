@@ -5,9 +5,25 @@ const prisma = require("./prisma");
 
 const app = express();
 
+const cors = require('cors');
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://my-frontend-app-bice.vercel.app",
+];
+
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: function (origin, callback) {
+      // allow requests with no origin (Postman, mobile apps)
+      if (!origin) return callback(null, true);
+
+      if (allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      } else {
+        return callback(new Error("CORS not allowed"));
+      }
+    },
     credentials: true,
   })
 );

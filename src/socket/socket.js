@@ -6,10 +6,13 @@ let io;
 
 const setupSocket = (server) => {
   io = new Server(server, {
-    cors: {
-      origin: "http://localhost:5173",
-      credentials: true,
-    },
+     cors: {
+    origin: [
+      "http://localhost:5173",
+      "https://my-frontend-app-bice.vercel.app",
+    ],
+    credentials: true,
+  },
   });
 
     io.use((socket, next) => {
@@ -36,7 +39,7 @@ const setupSocket = (server) => {
       socket.join(`note_${noteId}`);
     });
 
-    // ✏️ STEP 5.2 — SAVE + BROADCAST NOTE UPDATE
+    //  STEP 5.2 — SAVE + BROADCAST NOTE UPDATE
     socket.on("note-update", async ({ noteId, content }) => {
       await prisma.note.update({
         where: { id: noteId },
